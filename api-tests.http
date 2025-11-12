@@ -1,0 +1,103 @@
+# Arquivo de teste da API - Use com REST Client (VS Code Extension) ou similar
+
+### Variáveis
+@baseUrl = http://localhost:8080
+@token = seu-token-aqui
+
+### 1. Registrar novo usuário
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Maria Silva",
+  "email": "maria@example.com",
+  "password": "senha123"
+}
+
+### 2. Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "maria@example.com",
+  "password": "senha123"
+}
+
+### 3. Listar metas (requer autenticação)
+GET {{baseUrl}}/goals
+Authorization: Bearer {{token}}
+
+### 4. Criar meta
+POST {{baseUrl}}/goals
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Completar curso de Spring Boot",
+  "due": "2025-12-31T23:59:59",
+  "recurring": "weekly"
+}
+
+### 5. Criar meta com trackId
+POST {{baseUrl}}/goals
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Estudar 2 horas por dia",
+  "recurring": "daily"
+}
+
+### 6. Deletar meta (substitua o ID)
+DELETE {{baseUrl}}/goals/b8c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e
+Authorization: Bearer {{token}}
+
+### 7. Listar trilhas
+GET {{baseUrl}}/tracks
+Authorization: Bearer {{token}}
+
+### 8. Criar trilha
+POST {{baseUrl}}/tracks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Trilha Java Backend Completa",
+  "level": "Intermediario",
+  "skillsTarget": ["Spring Boot", "JPA", "REST API", "Docker", "MySQL"],
+  "durationWeeks": 16,
+  "modules": [
+    {
+      "title": "Fundamentos Java",
+      "lessons": ["Sintaxe Básica", "POO", "Collections", "Streams"]
+    },
+    {
+      "title": "Spring Framework",
+      "lessons": ["IoC e DI", "Spring MVC", "Spring Boot"]
+    },
+    {
+      "title": "Persistência de Dados",
+      "lessons": ["JPA", "Hibernate", "Repositories", "Queries"]
+    },
+    {
+      "title": "APIs REST",
+      "lessons": ["REST Principles", "Controllers", "DTOs", "Validação"]
+    },
+    {
+      "title": "Segurança",
+      "lessons": ["Spring Security", "JWT", "OAuth2"]
+    }
+  ]
+}
+
+### 9. Buscar trilha por ID (substitua o ID)
+GET {{baseUrl}}/tracks/a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7
+Authorization: Bearer {{token}}
+
+### 10. Listar cursos
+GET {{baseUrl}}/courses
+Authorization: Bearer {{token}}
+
+### 11. Listar vagas
+GET {{baseUrl}}/jobs
+Authorization: Bearer {{token}}
